@@ -1,0 +1,11 @@
+- `../demo.gif`: open Queries, jump to the N+1 group, view the timeline phases, follow an Inertia visit, then switch from light to dark.
+- `hero.png`: the debugbar open on Queries, under a demo admin page (light theme).
+- `hero-dark.png`: the same overview in the dark theme.
+- `bar.png`: the collapsed bar with tab badges, the request switcher and the total time.
+- `queries-light.png` / `queries-dark.png`: query stats, N+1 detection, duplicates, slow queries and highlighted SQL.
+- `timeline-light.png` / `timeline-dark.png`: application boot, a request-phase summary (self times) and a waterfall with collapsible phases.
+- `inertia-light.png` / `inertia-dark.png`: Inertia component, version, deferred props and a searchable props tree.
+- `request-light.png` / `request-dark.png`: URL, route, handler, middleware, query string and headers; cookies are masked.
+- `logs-light.png` / `logs-dark.png`: request-scoped logs with level filters, structured attributes and source locations.
+- `errors-light.png` / `errors-dark.png`: errors and panics with stack traces; application frames are highlighted.
+- `history-light.png` / `history-dark.png`: recent requests (page, XHR/fetch, Inertia); click a row to inspect it.

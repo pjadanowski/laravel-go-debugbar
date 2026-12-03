@@ -1,0 +1,194 @@
+{
+ "id": "PLACEHOLDER",
+ "time": "2026-12-03T15:04:20.000Z",
+ "method": "POST",
+ "path": "/admin/orders/1042/refund",
+ "status": 500,
+ "duration_ms": 23.7,
+ "route": {
+  "name": "orders.refund",
+  "pattern": "POST /admin/orders/{order}/refund",
+  "handler": "app/http/orders.Refund",
+  "middleware": [
+   "session",
+   "csrf",
+   "auth",
+   "role:admin"
+  ]
+ },
+ "kind": "other",
+ "query_ms": 3.1,
+ "memory_bytes": 402112,
+ "queries": [
+  {
+   "sql": "select * from `orders` where `id` = ? and `shop_id` = ? limit 1",
+   "bindings": [
+    1042,
+    12
+   ],
+   "duration_ms": 0.9,
+   "start_ms": 1.1,
+   "connection": "default",
+   "source": "app/http/refund.go:31",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `payments` where `order_id` = ? and `status` = ? limit 1",
+   "bindings": [
+    1042,
+    "captured"
+   ],
+   "duration_ms": 0.8,
+   "start_ms": 2.3,
+   "connection": "default",
+   "source": "app/http/refund.go:38",
+   "duplicate_of": null
+  },
+  {
+   "sql": "update `orders` set `status` = ?, `updated_at` = ? where `id` = ?",
+   "bindings": [
+    "refund_pending",
+    "2026-12-03 15:04:20",
+    1042
+   ],
+   "duration_ms": 1.4,
+   "start_ms": 3.4,
+   "connection": "default",
+   "source": "app/http/refund.go:45",
+   "duplicate_of": null
+  }
+ ],
+ "n_plus_one": [],
+ "errors": [
+  {
+   "message": "payments: refund failed: gateway returned 402 (insufficient merchant balance)",
+   "type": "*payments.GatewayError",
+   "status": 500,
+   "panic": false,
+   "stack": [
+    "app/payments/gateway.go:212 payments.(*Gateway).Refund",
+    "app/http/refund.go:52 orders.Refund",
+    "go.laravel.com/routing/router.go:388 router.(*Router).dispatch",
+    "go.laravel.com/middleware/stack.go:61 http.Chain.func1",
+    "app/middleware/role.go:29 middleware.Role.func1",
+    "go.laravel.com/middleware/session.go:44 session.Start.func1",
+    "net/http/server.go:2220 http.HandlerFunc.ServeHTTP",
+    "net/http/server.go:3210 http.serverHandler.ServeHTTP"
+   ]
+  },
+  {
+   "message": "runtime error: invalid memory address or nil pointer dereference",
+   "type": "runtime.Error",
+   "status": 500,
+   "panic": true,
+   "stack": [
+    "runtime/panic.go:262 runtime.panicmem",
+    "app/notifications/refund.go:18 notifications.RefundFailed",
+    "app/http/refund.go:58 orders.Refund",
+    "go.laravel.com/routing/router.go:388 router.(*Router).dispatch",
+    "net/http/server.go:2220 http.HandlerFunc.ServeHTTP"
+   ]
+  }
+ ],
+ "logs": [
+  {
+   "time": "2026-12-03T15:04:20.012Z",
+   "level": "INFO",
+   "message": "refund requested",
+   "attrs": {
+    "order_id": 1042,
+    "amount": 214.99
+   },
+   "source": "app/http/refund.go:35"
+  },
+  {
+   "time": "2026-12-03T15:04:20.019Z",
+   "level": "ERROR",
+   "message": "refund failed",
+   "attrs": {
+    "order_id": 1042,
+    "gateway": "card",
+    "code": 402,
+    "<script>alert(1)</script>": "<b>not bold</b>"
+   },
+   "source": "app/http/refund.go:53"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "POST /admin/orders/1042/refund",
+   "kind": "request",
+   "start_ms": 0,
+   "duration_ms": 23.7,
+   "depth": 0,
+   "attrs": {}
+  },
+  {
+   "name": "POST https://payments.example.com/v1/refunds",
+   "kind": "http",
+   "start_ms": 5.1,
+   "duration_ms": 15.2,
+   "depth": 1,
+   "attrs": {
+    "http.method": "POST",
+    "http.status_code": 402
+   }
+  }
+ ],
+ "request": {
+  "url": "http://localhost:8000/admin/orders/1042/refund",
+  "headers": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "X-Requested-With": [
+    "XMLHttpRequest"
+   ],
+   "Cookie": [
+    "***"
+   ]
+  },
+  "query": {},
+  "form": {},
+  "json": {
+   "amount": 214.99,
+   "reason": "damaged_in_transit",
+   "notify_customer": true,
+   "password": "***",
+   "items": [
+    {
+     "id": 70412,
+     "qty": 1
+    }
+   ]
+  },
+  "ip": "127.0.0.1"
+ },
+ "response": {
+  "headers": {
+   "Content-Type": [
+    "text/html; charset=utf-8"
+   ]
+  },
+  "size_bytes": 5120,
+  "redirect": ""
+ },
+ "session": {
+  "_token": "***",
+  "auth_id": 7
+ },
+ "user": {
+  "id": 7,
+  "name": "Jane Cooper",
+  "email": "jane@example.com"
+ },
+ "inertia": null,
+ "runtime": {
+  "go_version": "go1.27.1",
+  "goroutines": 21,
+  "memory_bytes": 402112,
+  "gc_runs": 0,
+  "app_env": "local",
+  "laravel_version": "0.1.1"
+ }
+}

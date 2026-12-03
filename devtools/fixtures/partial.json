@@ -1,0 +1,207 @@
+{
+ "id": "PLACEHOLDER",
+ "time": "2026-12-03T15:04:05.090Z",
+ "method": "GET",
+ "path": "/admin/orders?status=paid",
+ "status": 200,
+ "duration_ms": 14.2,
+ "route": {
+  "name": "orders.index",
+  "pattern": "GET /admin/orders",
+  "handler": "app/http/orders.Index",
+  "middleware": [
+   "session",
+   "csrf",
+   "auth",
+   "verified",
+   "role:admin",
+   "inertia"
+  ]
+ },
+ "kind": "inertia",
+ "queries": [
+  {
+   "sql": "select * from `sessions` where `id` = ? limit 1",
+   "bindings": [
+    "Zk3pQ1vYw2tE8mBf0aXc"
+   ],
+   "duration_ms": 0.7,
+   "start_ms": 0.4,
+   "connection": "default",
+   "source": "app/middleware/session.go:41",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `status`, count(*) as aggregate, sum(`total`) as revenue from `orders` where `shop_id` = ? and `placed_at` >= ? group by `status`",
+   "bindings": [
+    12,
+    "2026-11-01 00:00:00"
+   ],
+   "duration_ms": 7.9,
+   "start_ms": 1.2,
+   "connection": "default",
+   "source": "app/http/orders.go:104",
+   "duplicate_of": null
+  }
+ ],
+ "query_ms": 8.6,
+ "errors": [],
+ "logs": [
+  {
+   "time": "2026-12-03T15:04:09.010Z",
+   "level": "DEBUG",
+   "message": "partial reload",
+   "attrs": {
+    "only": [
+     "stats"
+    ]
+   },
+   "source": "inertia/partial.go:31"
+  }
+ ],
+ "memory_bytes": 3481240,
+ "request": {
+  "url": "http://localhost:8000/admin/orders?status=paid",
+  "headers": {
+   "Accept": [
+    "text/html, application/xhtml+xml"
+   ],
+   "Accept-Encoding": [
+    "gzip, deflate, br"
+   ],
+   "Accept-Language": [
+    "en-US,en;q=0.9"
+   ],
+   "Cookie": [
+    "***"
+   ],
+   "Host": [
+    "localhost:8000"
+   ],
+   "User-Agent": [
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
+   ],
+   "X-Inertia": [
+    "true"
+   ],
+   "X-Inertia-Version": [
+    "9f2c1e7a"
+   ],
+   "X-Requested-With": [
+    "XMLHttpRequest"
+   ],
+   "X-Inertia-Partial-Data": [
+    "stats"
+   ],
+   "X-Inertia-Partial-Component": [
+    "Orders/Index"
+   ]
+  },
+  "query": {
+   "status": [
+    "paid"
+   ]
+  },
+  "form": {},
+  "json": null,
+  "ip": "127.0.0.1"
+ },
+ "response": {
+  "headers": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Cache-Control": [
+    "no-cache, private"
+   ],
+   "Set-Cookie": [
+    "***"
+   ],
+   "Vary": [
+    "X-Inertia"
+   ],
+   "X-Debugbar-Id": [
+    "PLACEHOLDER"
+   ],
+   "X-Inertia": [
+    "true"
+   ]
+  },
+  "size_bytes": 18234,
+  "redirect": ""
+ },
+ "n_plus_one": [],
+ "timeline": [
+  {
+   "name": "GET /admin/orders",
+   "kind": "request",
+   "start_ms": 0,
+   "duration_ms": 14.2,
+   "depth": 0,
+   "attrs": {}
+  }
+ ],
+ "session": {
+  "_token": "***",
+  "_previous": {
+   "url": "http://localhost:8000/admin"
+  },
+  "auth_id": 7,
+  "locale": "en",
+  "orders.last_filter": {
+   "status": "paid"
+  },
+  "_flash": {
+   "old": [],
+   "new": []
+  }
+ },
+ "user": {
+  "id": 7,
+  "name": "Jane Cooper",
+  "email": "jane@example.com",
+  "shop_id": 12,
+  "roles": [
+   "admin"
+  ],
+  "email_verified_at": "2025-03-14T10:22:00Z",
+  "created_at": "2025-03-14T10:20:11Z"
+ },
+ "inertia": {
+  "component": "Orders/Index",
+  "url": "/admin/orders?status=paid",
+  "version": "9f2c1e7a",
+  "props": {
+   "stats": {
+    "paid": {
+     "count": 87,
+     "revenue": 18456.5
+    },
+    "shipped": {
+     "count": 312,
+     "revenue": 70110.0
+    },
+    "refunded": {
+     "count": 4,
+     "revenue": -611.0
+    }
+   }
+  },
+  "deferred": {},
+  "partial": "stats"
+ },
+ "runtime": {
+  "go_version": "go1.27.1",
+  "goroutines": 18,
+  "memory_bytes": 3481240,
+  "gc_runs": 1,
+  "app_env": "local",
+  "laravel_version": "0.1.1"
+ },
+ "boot": {
+  "started_at": "2026-12-03T15:04:04.652Z",
+  "ready_ms": 412.6,
+  "uptime_s": 7512,
+  "first_request": false
+ }
+}

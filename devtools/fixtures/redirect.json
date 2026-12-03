@@ -1,0 +1,125 @@
+{
+ "id": "PLACEHOLDER",
+ "time": "2026-12-03T15:03:58.000Z",
+ "method": "POST",
+ "path": "/login",
+ "status": 302,
+ "duration_ms": 88.2,
+ "route": {
+  "name": "login.store",
+  "pattern": "POST /login",
+  "handler": "app/handlers/auth.Login",
+  "middleware": [
+   "session",
+   "csrf",
+   "guest"
+  ]
+ },
+ "kind": "redirect",
+ "query_ms": 1.4,
+ "memory_bytes": 210000,
+ "n_plus_one": [],
+ "errors": [],
+ "inertia": null,
+ "queries": [
+  {
+   "sql": "select * from `users` where `email` = ? limit 1",
+   "bindings": [
+    "jane@example.com"
+   ],
+   "duration_ms": 1.4,
+   "start_ms": 2.0,
+   "connection": "default",
+   "source": "app/handlers/auth.go:40",
+   "duplicate_of": null
+  }
+ ],
+ "logs": [
+  {
+   "time": "2026-12-03T15:03:58.080Z",
+   "level": "INFO",
+   "message": "user logged in",
+   "attrs": {
+    "user_id": 7
+   },
+   "source": "app/handlers/auth.go:58"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "POST /login",
+   "kind": "request",
+   "start_ms": 0,
+   "duration_ms": 88.2,
+   "depth": 0,
+   "attrs": {}
+  },
+  {
+   "name": "bcrypt compare",
+   "kind": "other",
+   "start_ms": 4.0,
+   "duration_ms": 79.5,
+   "depth": 1,
+   "attrs": {
+    "cost": 12
+   }
+  }
+ ],
+ "request": {
+  "url": "http://localhost:8000/login",
+  "headers": {
+   "Content-Type": [
+    "application/x-www-form-urlencoded"
+   ],
+   "Cookie": [
+    "***"
+   ]
+  },
+  "query": {},
+  "form": {
+   "email": [
+    "jane@example.com"
+   ],
+   "password": [
+    "***"
+   ],
+   "remember": [
+    "on"
+   ],
+   "_token": [
+    "***"
+   ]
+  },
+  "json": null,
+  "ip": "127.0.0.1"
+ },
+ "response": {
+  "headers": {
+   "Location": [
+    "/admin"
+   ],
+   "Set-Cookie": [
+    "***"
+   ]
+  },
+  "size_bytes": 0,
+  "redirect": "/admin"
+ },
+ "session": {
+  "_token": "***",
+  "auth_id": 7
+ },
+ "user": {
+  "id": 7,
+  "name": "Jane Cooper",
+  "email": "jane@example.com"
+ },
+ "runtime": {
+  "go_version": "go1.27.1",
+  "goroutines": 16,
+  "memory_bytes": 210000,
+  "gc_runs": 0,
+  "app_env": "local",
+  "laravel_version": "0.1.1"
+ }
+}

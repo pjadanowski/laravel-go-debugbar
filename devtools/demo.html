@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · test bench (debugbar demo)</title>
+<style>
+  /* Deliberately rude host styles: the toolbar must not be affected by them. */
+  * { font-family: Georgia, serif; }
+  body { margin: 0; background: #f3f1ec; color: #222; }
+  button { background: #0f766e; color: #fff; border: 2px solid #064e3b; padding: 10px 16px; border-radius: 999px; font-size: 15px; margin: 4px; text-transform: uppercase; }
+  table { border: 3px solid #333; }
+  td, th { padding: 12px; border: 1px solid #999; }
+  div { line-height: 2; }
+  span { letter-spacing: 0.5px; }
+  code { background: yellow; color: red; }
+  input { border: 2px solid hotpink; padding: 8px; }
+  h3 { font-size: 30px; }
+  header { background: #1f2937; color: #fff; padding: 16px 32px; }
+  main { padding: 24px 32px 120px; max-width: 1100px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  #out { font-family: monospace; white-space: pre-wrap; font-size: 13px; }
+</style>
+</head>
+<body>
+<header><strong>Test bench</strong> — hostile host styles (fake server for the debugbar toolbar)</header>
+<main>
+  <div class="card">
+    <h1 style="margin-top:0">Orders</h1>
+    <p>Paid orders, page 1 of 6. This page is a stand-in for an Inertia app; the buttons below do real fetch/XHR calls.</p>
+    <button id="b-inertia">Inertia visit (XHR)</button>
+    <button id="b-partial">Partial reload (XHR)</button>
+    <button id="b-fetch">fetch JSON API</button>
+    <button id="b-error">XHR POST → 500</button>
+    <button id="b-expired">fetch → expired id</button>
+    <button id="b-sparse">fetch → sparse record</button>
+    <button id="b-untracked">fetch without header</button>
+    <input placeholder="host input (Esc here must not close the panel)">
+  </div>
+  <div class="card"><div id="out">results appear here</div></div>
+  <div class="card">
+    <table><tr><th>Order</th><th>Customer</th><th>Total</th></tr>
+      <tr><td>#1042</td><td>Robert Fox</td><td>214.99 USD</td></tr>
+      <tr><td>#1041</td><td>Esther Howard</td><td>98.00 USD</td></tr></table>
+  </div>
+</main>
+<script>
+  const out = document.getElementById('out');
+  const log = (s) => { out.textContent = s + '\n' + out.textContent; };
+  function xhr(method, url, headers, body) {
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      x.open(method, url);
+      for (const k in headers || {}) x.setRequestHeader(k, headers[k]);
+      x.onload = () => resolve(x);
+      x.send(body || null);
+    });
+  }
+  document.getElementById('b-inertia').onclick = async () => {
+    const x = await xhr('GET', '/admin/orders?status=shipped', { 'X-Inertia': 'true', 'X-Inertia-Version': '9f2c1e7a', Accept: 'text/html, application/xhtml+xml' });
+    const page = JSON.parse(x.responseText);
+    history.pushState({}, '', page.url);
+    log('inertia visit ' + x.status + ' → ' + page.component + ' (' + page.props.orders.data.length + ' orders)');
+  };
+  document.getElementById('b-partial').onclick = async () => {
+    const x = await xhr('GET', '/admin/orders?status=shipped', { 'X-Inertia': 'true', 'X-Inertia-Partial-Data': 'stats', 'X-Inertia-Partial-Component': 'Seller/Orders/Index' });
+    log('partial reload ' + x.status + ' ' + x.responseText.slice(0, 60));
+  };
+  document.getElementById('b-fetch').onclick = async () => {
+    const res = await fetch('/api/notifications?unread=1', { headers: { Accept: 'application/json' } });
+    const data = await res.json(); // the body must still be readable
+    log('fetch ' + res.status + ' ' + JSON.stringify(data) + ' instanceof Response: ' + (res instanceof Response));
+  };
+  document.getElementById('b-error').onclick = async () => {
+    const x = await xhr('POST', '/admin/orders/1042/refund', { 'Content-Type': 'application/json' }, JSON.stringify({ amount: 214.99 }));
+    log('refund ' + x.status);
+  };
+  document.getElementById('b-expired').onclick = async () => {
+    const res = await fetch(new Request('/api/expired'));
+    log('expired ' + res.status + ' ' + (await res.text()));
+  };
+  document.getElementById('b-sparse').onclick = async () => {
+    const res = await fetch('/api/sparse');
+    log('sparse ' + res.status);
+  };
+  document.getElementById('b-untracked').onclick = async () => {
+    const res = await fetch('/api/untracked');
+    log('untracked ' + res.status + ' ' + (await res.text()));
+  };
+</script>
+</body>
+</html>

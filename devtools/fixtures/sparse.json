@@ -1,0 +1,19 @@
+{
+ "id": "PLACEHOLDER",
+ "method": "GET",
+ "path": "/robots.txt",
+ "status": 404,
+ "duration_ms": null,
+ "route": "",
+ "kind": "other",
+ "queries": null,
+ "request": null,
+ "response": null,
+ "timeline": null,
+ "logs": null,
+ "errors": null,
+ "session": null,
+ "user": null,
+ "inertia": null,
+ "runtime": null
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Acme Shop</title>
+<style>
+  /* A neutral demo host page for README screenshots (served at /admin/orders). */
+  :root { --bg: #f6f7f9; --card: #fff; --fg: #111827; --muted: #6b7280; --line: #e5e7eb; --brand: #4f46e5; --soft: #eef2ff; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0d12; --card: #12151c; --fg: #e5e7eb; --muted: #9ca3af; --line: #232833; --brand: #818cf8; --soft: #1c2140; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  aside { background: var(--card); border-right: 1px solid var(--line); padding: 20px 14px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; padding: 0 8px 20px; }
+  .logo span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: #fff; font-size: 15px; }
+  nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav a.on { background: var(--soft); color: var(--brand); }
+  nav a .n { margin-left: auto; font-size: 12px; background: var(--brand); color: #fff; border-radius: 10px; padding: 0 7px; }
+  nav .dot { width: 8px; height: 8px; border-radius: 3px; background: currentColor; opacity: .5; }
+  main { padding: 0 36px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); margin: 0 -36px 28px; padding: 0 36px; background: var(--card); }
+  .search { width: 320px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted); }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .tabs { display: inline-flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 14px; }
+  .tabs a { padding: 6px 14px; border-radius: 7px; color: var(--muted); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .tabs a.on { background: var(--fg); color: var(--card); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  td { padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  .pill { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 10px; background: #dcfce7; color: #166534; }
+  .pill.shipped { background: #dbeafe; color: #1e40af; }
+  .muted { color: var(--muted); }
+  .r { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><span>A</span> Acme Shop</div>
+    <nav>
+      <a href="#"><i class="dot"></i>Dashboard</a>
+      <a href="#" class="on"><i class="dot"></i>Orders <span class="n">87</span></a>
+      <a href="#"><i class="dot"></i>Products</a>
+      <a href="#"><i class="dot"></i>Customers</a>
+      <a href="#"><i class="dot"></i>Discounts</a>
+      <a href="#"><i class="dot"></i>Settings</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="top"><div class="search">Search orders, customers…</div><div class="avatar">JC</div></div>
+    <h1>Orders</h1>
+    <p class="sub" id="sub">87 paid orders waiting to ship.</p>
+    <div class="stats">
+      <div class="stat"><b>$18,456</b><span>Revenue this month</span></div>
+      <div class="stat"><b>402</b><span>Orders</span></div>
+      <div class="stat"><b>$45.91</b><span>Average order</span></div>
+      <div class="stat"><b>1.2%</b><span>Refund rate</span></div>
+    </div>
+    <div class="tabs"><a class="on" data-status="paid">Paid</a><a data-status="shipped" id="tab-shipped">Shipped</a><a>Refunded</a></div>
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Status</th><th class="r">Total</th></tr></thead>
+      <tbody id="rows">
+        <tr><td>#1042</td><td>Robert Fox<div class="muted">robert.fox@example.com</div></td><td class="muted">Dec 3, 09:12</td><td><span class="pill">Paid</span></td><td class="r">$94.99</td></tr>
+        <tr><td>#1041</td><td>Esther Howard<div class="muted">esther.howard@example.com</div></td><td class="muted">Dec 3, 08:47</td><td><span class="pill">Paid</span></td><td class="r">$40.99</td></tr>
+        <tr><td>#1040</td><td>Cameron Williamson<div class="muted">cameron.williamson@example.com</div></td><td class="muted">Dec 2, 19:30</td><td><span class="pill">Paid</span></td><td class="r">$151.99</td></tr>
+        <tr><td>#1039</td><td>Leslie Alexander<div class="muted">leslie.alexander@example.com</div></td><td class="muted">Dec 2, 16:05</td><td><span class="pill">Paid</span></td><td class="r">$28.99</td></tr>
+        <tr><td>#1038</td><td>Brooklyn Simmons<div class="muted">brooklyn.simmons@example.com</div></td><td class="muted">Dec 2, 11:58</td><td><span class="pill">Paid</span></td><td class="r">$78.99</td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+<script>
+  // An Inertia-style visit: XHR with X-Inertia, then re-render from props.
+  document.getElementById('tab-shipped').addEventListener('click', function () {
+    var x = new XMLHttpRequest();
+    x.open('GET', '/admin/orders?status=shipped');
+    x.setRequestHeader('X-Inertia', 'true');
+    x.setRequestHeader('X-Inertia-Version', '9f2c1e7a');
+    x.onload = function () {
+      var page = JSON.parse(x.responseText);
+      history.pushState({}, '', page.url);
+      document.querySelectorAll('.tabs a').forEach(function (a) { a.classList.toggle('on', a.dataset.status === 'shipped'); });
+      document.getElementById('sub').textContent = '312 shipped orders.';
+      var tb = document.getElementById('rows');
+      tb.textContent = '';
+      page.props.orders.data.slice(0, 5).forEach(function (o) {
+        var tr = document.createElement('tr');
+        [o.number, o.customer.name, o.placed_at.slice(5, 10).replace('-', '/'), 'Shipped', '$' + o.total.toFixed(2)].forEach(function (v, i) {
+          var td = document.createElement('td');
+          if (i === 3) { var s = document.createElement('span'); s.className = 'pill shipped'; s.textContent = v; td.appendChild(s); } else td.textContent = v;
+          if (i === 4) td.className = 'r';
+          if (i === 2) td.className = 'muted';
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    };
+    x.send();
+  });
+</script>
+</body>
+</html>

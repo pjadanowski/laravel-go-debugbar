@@ -1,0 +1,1820 @@
+{
+ "id": "PLACEHOLDER",
+ "time": "2026-12-03T15:04:05.090Z",
+ "method": "GET",
+ "path": "/admin/orders?status=paid",
+ "status": 200,
+ "duration_ms": 149.84,
+ "route": {
+  "name": "orders.index",
+  "pattern": "GET /admin/orders",
+  "handler": "app/http/orders.Index",
+  "middleware": [
+   "session",
+   "csrf",
+   "auth",
+   "verified",
+   "role:admin",
+   "inertia"
+  ]
+ },
+ "kind": "page",
+ "queries": [
+  {
+   "sql": "select * from `sessions` where `id` = ? limit 1",
+   "bindings": [
+    "Zk3pQ1vYw2tE8mBf0aXc"
+   ],
+   "duration_ms": 0.84,
+   "start_ms": 1.2,
+   "connection": "default",
+   "source": "app/middleware/session.go:41",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `users` where `id` = ? and `deleted_at` is null limit 1",
+   "bindings": [
+    7
+   ],
+   "duration_ms": 0.62,
+   "start_ms": 3.036,
+   "connection": "default",
+   "source": "app/middleware/auth.go:28",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `shops` where `user_id` = ? limit 1",
+   "bindings": [
+    7
+   ],
+   "duration_ms": 0.55,
+   "start_ms": 4.474,
+   "connection": "default",
+   "source": "app/http/shop.go:19",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `roles`.* from `roles` inner join `role_user` on `role_user`.`role_id` = `roles`.`id` where `role_user`.`user_id` = ?",
+   "bindings": [
+    7
+   ],
+   "duration_ms": 0.91,
+   "start_ms": 5.467,
+   "connection": "default",
+   "source": "app/policies/order.go:33",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "bindings": [
+    12,
+    "orders.per_page"
+   ],
+   "duration_ms": 0.38,
+   "start_ms": 6.559,
+   "connection": "default",
+   "source": "app/settings/settings.go:52",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "bindings": [
+    12,
+    "orders.per_page"
+   ],
+   "duration_ms": 0.31,
+   "start_ms": 7.33,
+   "connection": "default",
+   "source": "app/settings/settings.go:52",
+   "duplicate_of": 4
+  },
+  {
+   "sql": "select count(*) as aggregate from `orders` where `shop_id` = ? and `status` = ?",
+   "bindings": [
+    12,
+    "paid"
+   ],
+   "duration_ms": 4.92,
+   "start_ms": 7.955,
+   "connection": "default",
+   "source": "app/http/orders.go:57",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `orders`.*, `customers`.`name` as `customer_name` from `orders` left join `customers` on `customers`.`id` = `orders`.`customer_id` where `orders`.`shop_id` = ? and `orders`.`status` = ? order by `placed_at` desc limit 15 offset 0",
+   "bindings": [
+    12,
+    "paid"
+   ],
+   "duration_ms": 61.7,
+   "start_ms": 13.051,
+   "connection": "default",
+   "source": "app/http/orders.go:64",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `order_items` where `order_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "bindings": [
+    1042,
+    1041,
+    1040,
+    1039,
+    1038,
+    1037,
+    1036,
+    1035,
+    1034,
+    1033,
+    1032,
+    1031,
+    1030,
+    1029,
+    1028
+   ],
+   "duration_ms": 2.41,
+   "start_ms": 75.129,
+   "connection": "default",
+   "source": "app/http/orders.go:71",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    512
+   ],
+   "duration_ms": 0.61,
+   "start_ms": 77.706,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    518
+   ],
+   "duration_ms": 0.404,
+   "start_ms": 78.498,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    503
+   ],
+   "duration_ms": 0.846,
+   "start_ms": 79.243,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    527
+   ],
+   "duration_ms": 0.484,
+   "start_ms": 80.295,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    512
+   ],
+   "duration_ms": 0.919,
+   "start_ms": 81.211,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": 9
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    531
+   ],
+   "duration_ms": 0.588,
+   "start_ms": 82.54,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    509
+   ],
+   "duration_ms": 0.378,
+   "start_ms": 83.717,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    540
+   ],
+   "duration_ms": 0.524,
+   "start_ms": 84.631,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    522
+   ],
+   "duration_ms": 0.421,
+   "start_ms": 85.37,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    515
+   ],
+   "duration_ms": 0.84,
+   "start_ms": 86.079,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    536
+   ],
+   "duration_ms": 0.699,
+   "start_ms": 87.15,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "bindings": [
+    506
+   ],
+   "duration_ms": 0.573,
+   "start_ms": 88.287,
+   "connection": "default",
+   "source": "app/models/order_item.go:88",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `customers` where `id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "bindings": [
+    3011,
+    3045,
+    3102,
+    3177,
+    3203,
+    3261,
+    3302,
+    3388,
+    3409,
+    3477,
+    3512,
+    3590
+   ],
+   "duration_ms": 1.12,
+   "start_ms": 89.257,
+   "connection": "default",
+   "source": "app/http/orders.go:75",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from `shops` where `user_id` = ? limit 1",
+   "bindings": [
+    7
+   ],
+   "duration_ms": 0.47,
+   "start_ms": 90.555,
+   "connection": "default",
+   "source": "app/http/layout.go:22",
+   "duplicate_of": 2
+  },
+  {
+   "sql": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "bindings": [
+    12,
+    "orders.per_page"
+   ],
+   "duration_ms": 0.29,
+   "start_ms": 91.202,
+   "connection": "default",
+   "source": "app/settings/settings.go:52",
+   "duplicate_of": 4
+  },
+  {
+   "sql": "select * from `payments` where `order_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "bindings": [
+    1042,
+    1041,
+    1040,
+    1039,
+    1038,
+    1037,
+    1036,
+    1035,
+    1034,
+    1033,
+    1032,
+    1031,
+    1030,
+    1029,
+    1028
+   ],
+   "duration_ms": 1.8,
+   "start_ms": 91.735,
+   "connection": "default",
+   "source": "app/http/orders.go:80",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select count(*) as aggregate from `notifications` where `notifiable_id` = ? and `read_at` is null",
+   "bindings": [
+    7
+   ],
+   "duration_ms": 0.73,
+   "start_ms": 93.991,
+   "connection": "default",
+   "source": "app/http/layout.go:30",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select `name`, `enabled` from `feature_flags` where `name` in (?, ?, ?)",
+   "bindings": [
+    "bulk_labels",
+    "invoices_v2",
+    "new_checkout"
+   ],
+   "duration_ms": 0.44,
+   "start_ms": 95.063,
+   "connection": "readonly",
+   "source": "app/features/flags.go:17",
+   "duplicate_of": null
+  },
+  {
+   "sql": "select * from \"audit\".\"exports\" where \"shop_id\" = $1 and \"created_at\" > $2 order by \"id\" desc",
+   "bindings": null,
+   "duration_ms": 2.06,
+   "start_ms": 95.795,
+   "connection": "analytics",
+   "source": "app/http/exports.go:40",
+   "duplicate_of": null
+  },
+  {
+   "sql": "insert into `activity_log` (`user_id`, `action`, `subject`, `properties`, `created_at`) values (?, ?, ?, ?, ?)",
+   "bindings": [
+    7,
+    "orders.viewed",
+    "shop:12",
+    {
+     "status": "paid",
+     "page": 1
+    },
+    "2026-12-03 15:04:05"
+   ],
+   "duration_ms": 1.37,
+   "start_ms": 98.268,
+   "connection": "default",
+   "source": "app/activity/log.go:24",
+   "duplicate_of": null
+  },
+  {
+   "sql": "update `sessions` set `last_activity` = ?, `payload` = ? where `id` = ?",
+   "bindings": [
+    1796310245,
+    "YTozOntzOjY6Il90b2tlbiI7czo0MDoi...",
+    "Zk3pQ1vYw2tE8mBf0aXc"
+   ],
+   "duration_ms": 0.96,
+   "start_ms": 99.992,
+   "connection": "default",
+   "source": "app/middleware/session.go:77",
+   "duplicate_of": null
+  }
+ ],
+ "query_ms": 89.17,
+ "errors": [],
+ "logs": [
+  {
+   "time": "2026-12-03T15:04:05.101Z",
+   "level": "DEBUG",
+   "message": "resolved shop",
+   "attrs": {
+    "shop_id": 12,
+    "user_id": 7
+   },
+   "source": "app/http/shop.go:24"
+  },
+  {
+   "time": "2026-12-03T15:04:05.109Z",
+   "level": "DEBUG",
+   "message": "orders filter applied",
+   "attrs": {
+    "status": "paid",
+    "sort": "-placed_at",
+    "page": 1
+   },
+   "source": "app/http/orders.go:60"
+  },
+  {
+   "time": "2026-12-03T15:04:05.168Z",
+   "level": "INFO",
+   "message": "orders listed",
+   "attrs": {
+    "count": 15,
+    "total": 87
+   },
+   "source": "app/http/orders.go:90"
+  },
+  {
+   "time": "2026-12-03T15:04:05.190Z",
+   "level": "WARN",
+   "message": "tracking API slow response",
+   "attrs": {
+    "provider": "ups",
+    "duration_ms": 31.4,
+    "threshold_ms": 25
+   },
+   "source": "app/shipping/tracking.go:118"
+  },
+  {
+   "time": "2026-12-03T15:04:05.193Z",
+   "level": "ERROR",
+   "message": "could not refresh tracking for shipment",
+   "attrs": {
+    "shipment_id": 88123,
+    "error": "tracking: 429 Too Many Requests",
+    "retry_in": "30s"
+   },
+   "source": "app/shipping/tracking.go:131"
+  },
+  {
+   "time": "2026-12-03T15:04:05.199Z",
+   "level": "INFO",
+   "message": "dispatched job SyncOrderStats",
+   "attrs": {
+    "queue": "default",
+    "job_id": "01JE9X3K8V2"
+   },
+   "source": "app/jobs/dispatch.go:44"
+  }
+ ],
+ "memory_bytes": 3481240,
+ "request": {
+  "url": "http://localhost:8000/admin/orders?status=paid",
+  "headers": {
+   "Accept": [
+    "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+   ],
+   "Accept-Encoding": [
+    "gzip, deflate, br"
+   ],
+   "Accept-Language": [
+    "en-US,en;q=0.9"
+   ],
+   "Cookie": [
+    "***"
+   ],
+   "Host": [
+    "localhost:8000"
+   ],
+   "User-Agent": [
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
+   ]
+  },
+  "query": {
+   "status": [
+    "paid"
+   ]
+  },
+  "form": {},
+  "json": null,
+  "ip": "127.0.0.1"
+ },
+ "response": {
+  "headers": {
+   "Content-Type": [
+    "text/html; charset=utf-8"
+   ],
+   "Cache-Control": [
+    "no-cache, private"
+   ],
+   "Set-Cookie": [
+    "***"
+   ],
+   "Vary": [
+    "X-Inertia"
+   ],
+   "X-Debugbar-Id": [
+    "PLACEHOLDER"
+   ]
+  },
+  "size_bytes": 24310,
+  "redirect": ""
+ },
+ "n_plus_one": [
+  {
+   "sql": "select * from `products` where `id` = ? limit 1",
+   "count": 12,
+   "total_ms": 7.29,
+   "source": "app/models/order_item.go:88"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Application boot",
+   "kind": "boot",
+   "start_ms": 0,
+   "duration_ms": 412.6,
+   "depth": 0,
+   "attrs": {
+    "before_request": "true",
+    "providers": 23,
+    "routes": 214
+   }
+  },
+  {
+   "name": "GET /admin/orders",
+   "kind": "request",
+   "start_ms": 0,
+   "duration_ms": 149.84,
+   "depth": 0,
+   "attrs": {
+    "http.route": "/admin/orders",
+    "http.status_code": 200
+   }
+  },
+  {
+   "name": "EncryptCookies",
+   "kind": "middleware",
+   "start_ms": 0.15,
+   "duration_ms": 148.787,
+   "depth": 1,
+   "attrs": {
+    "middleware": "EncryptCookies"
+   }
+  },
+  {
+   "name": "StartSession",
+   "kind": "middleware",
+   "start_ms": 0.3,
+   "duration_ms": 148.437,
+   "depth": 2,
+   "attrs": {
+    "middleware": "StartSession"
+   }
+  },
+  {
+   "name": "routing GET /admin/orders → orders.index",
+   "kind": "routing",
+   "start_ms": 2.14,
+   "duration_ms": 0.42,
+   "depth": 3,
+   "attrs": {
+    "route": "orders.index",
+    "candidates": 214
+   }
+  },
+  {
+   "name": "auth.Authenticate",
+   "kind": "middleware",
+   "start_ms": 2.62,
+   "duration_ms": 145.817,
+   "depth": 3,
+   "attrs": {
+    "middleware": "auth.Authenticate"
+   }
+  },
+  {
+   "name": "ValidateCSRFToken",
+   "kind": "middleware",
+   "start_ms": 3.706,
+   "duration_ms": 144.531,
+   "depth": 4,
+   "attrs": {
+    "middleware": "ValidateCSRFToken"
+   }
+  },
+  {
+   "name": "inertia.Middleware",
+   "kind": "middleware",
+   "start_ms": 3.856,
+   "duration_ms": 144.181,
+   "depth": 5,
+   "attrs": {
+    "middleware": "inertia.Middleware"
+   }
+  },
+  {
+   "name": "orders.Index",
+   "kind": "handler",
+   "start_ms": 4.374,
+   "duration_ms": 133.763,
+   "depth": 6,
+   "attrs": {
+    "handler": "app/http/orders.Index"
+   }
+  },
+  {
+   "name": "render Seller/Orders/Index",
+   "kind": "render",
+   "start_ms": 138.2368693394739,
+   "duration_ms": 9.6,
+   "depth": 6,
+   "attrs": {
+    "props.bytes": 18234
+   }
+  },
+  {
+   "name": "json encode props",
+   "kind": "view",
+   "start_ms": 142.2368693394739,
+   "duration_ms": 4.8,
+   "depth": 7,
+   "attrs": {}
+  },
+  {
+   "name": "response write 24.3 KB",
+   "kind": "response",
+   "start_ms": 148.987,
+   "duration_ms": 0.42,
+   "depth": 1,
+   "attrs": {
+    "bytes": 24310
+   }
+  },
+  {
+   "name": "debugbar",
+   "kind": "other",
+   "start_ms": 149.437,
+   "duration_ms": 0.36,
+   "depth": 1,
+   "attrs": {
+    "note": "collector + injection"
+   }
+  },
+  {
+   "name": "cache get shop:12:settings",
+   "kind": "cache",
+   "start_ms": 5.174,
+   "duration_ms": 0.21,
+   "depth": 7,
+   "attrs": {
+    "cache.hit": false,
+    "store": "redis"
+   }
+  },
+  {
+   "name": "redis GET rate:user:7",
+   "kind": "redis",
+   "start_ms": 5.424,
+   "duration_ms": 0.34,
+   "depth": 7,
+   "attrs": {
+    "db.system": "redis",
+    "db.statement": "GET rate:user:7"
+   }
+  },
+  {
+   "name": "select * from `sessions` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 1.2,
+   "duration_ms": 0.84,
+   "depth": 3,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/middleware/session.go:41"
+   }
+  },
+  {
+   "name": "select * from `users` where `id` = ? and `deleted_at` is null limit 1",
+   "kind": "db",
+   "start_ms": 3.036,
+   "duration_ms": 0.62,
+   "depth": 4,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/middleware/auth.go:28"
+   }
+  },
+  {
+   "name": "select * from `shops` where `user_id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 4.474,
+   "duration_ms": 0.55,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/shop.go:19"
+   }
+  },
+  {
+   "name": "select `roles`.* from `roles` inner join `role_user` on `role_user`.`role_id` = `roles`.`id` where `role_user`.`user_id` = ?",
+   "kind": "db",
+   "start_ms": 5.467,
+   "duration_ms": 0.91,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/policies/order.go:33"
+   }
+  },
+  {
+   "name": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "kind": "db",
+   "start_ms": 6.559,
+   "duration_ms": 0.38,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/settings/settings.go:52"
+   }
+  },
+  {
+   "name": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "kind": "db",
+   "start_ms": 7.33,
+   "duration_ms": 0.31,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/settings/settings.go:52"
+   }
+  },
+  {
+   "name": "select count(*) as aggregate from `orders` where `shop_id` = ? and `status` = ?",
+   "kind": "db",
+   "start_ms": 7.955,
+   "duration_ms": 4.92,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/orders.go:57"
+   }
+  },
+  {
+   "name": "select `orders`.*, `customers`.`name` as `customer_name` from `orders` left join `customers` on `customers`.`id` = `orders`.`customer_id` where `orders`.`shop_id` = ? and `orders`.`status` = ? order by `placed_at` desc limit 15 offset 0",
+   "kind": "db",
+   "start_ms": 13.051,
+   "duration_ms": 61.7,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/orders.go:64"
+   }
+  },
+  {
+   "name": "select * from `order_items` where `order_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "kind": "db",
+   "start_ms": 75.129,
+   "duration_ms": 2.41,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/orders.go:71"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 77.706,
+   "duration_ms": 0.61,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 78.498,
+   "duration_ms": 0.404,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 79.243,
+   "duration_ms": 0.846,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 80.295,
+   "duration_ms": 0.484,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 81.211,
+   "duration_ms": 0.919,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 82.54,
+   "duration_ms": 0.588,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 83.717,
+   "duration_ms": 0.378,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 84.631,
+   "duration_ms": 0.524,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 85.37,
+   "duration_ms": 0.421,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 86.079,
+   "duration_ms": 0.84,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 87.15,
+   "duration_ms": 0.699,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `products` where `id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 88.287,
+   "duration_ms": 0.573,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/models/order_item.go:88"
+   }
+  },
+  {
+   "name": "select * from `customers` where `id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "kind": "db",
+   "start_ms": 89.257,
+   "duration_ms": 1.12,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/orders.go:75"
+   }
+  },
+  {
+   "name": "select * from `shops` where `user_id` = ? limit 1",
+   "kind": "db",
+   "start_ms": 90.555,
+   "duration_ms": 0.47,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/layout.go:22"
+   }
+  },
+  {
+   "name": "select `value` from `settings` where `shop_id` = ? and `key` = ? limit 1",
+   "kind": "db",
+   "start_ms": 91.202,
+   "duration_ms": 0.29,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/settings/settings.go:52"
+   }
+  },
+  {
+   "name": "select * from `payments` where `order_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+   "kind": "db",
+   "start_ms": 91.735,
+   "duration_ms": 1.8,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/orders.go:80"
+   }
+  },
+  {
+   "name": "select count(*) as aggregate from `notifications` where `notifiable_id` = ? and `read_at` is null",
+   "kind": "db",
+   "start_ms": 93.991,
+   "duration_ms": 0.73,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/http/layout.go:30"
+   }
+  },
+  {
+   "name": "select `name`, `enabled` from `feature_flags` where `name` in (?, ?, ?)",
+   "kind": "db",
+   "start_ms": 95.063,
+   "duration_ms": 0.44,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "readonly",
+    "code.source": "app/features/flags.go:17"
+   }
+  },
+  {
+   "name": "select * from \"audit\".\"exports\" where \"shop_id\" = $1 and \"created_at\" > $2 order by \"id\" desc",
+   "kind": "db",
+   "start_ms": 95.795,
+   "duration_ms": 2.06,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "analytics",
+    "code.source": "app/http/exports.go:40"
+   }
+  },
+  {
+   "name": "insert into `activity_log` (`user_id`, `action`, `subject`, `properties`, `created_at`) values (?, ?, ?, ?, ?)",
+   "kind": "db",
+   "start_ms": 98.268,
+   "duration_ms": 1.37,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/activity/log.go:24"
+   }
+  },
+  {
+   "name": "update `sessions` set `last_activity` = ?, `payload` = ? where `id` = ?",
+   "kind": "db",
+   "start_ms": 99.992,
+   "duration_ms": 0.96,
+   "depth": 7,
+   "attrs": {
+    "db.system": "mysql",
+    "db.connection": "default",
+    "code.source": "app/middleware/session.go:77"
+   }
+  },
+  {
+   "name": "GET https://api.shipping.example.com/v1/tracking",
+   "kind": "http",
+   "start_ms": 103.23686933947391,
+   "duration_ms": 31.4,
+   "depth": 7,
+   "attrs": {
+    "http.method": "GET",
+    "http.status_code": 200,
+    "server.address": "api.shipping.example.com"
+   }
+  },
+  {
+   "name": "queue dispatch SyncOrderStats",
+   "kind": "queue",
+   "start_ms": 135.4368693394739,
+   "duration_ms": 0.9,
+   "depth": 7,
+   "attrs": {
+    "queue": "default"
+   }
+  },
+  {
+   "name": "mail queued: DailyDigest",
+   "kind": "mail",
+   "start_ms": 136.63686933947392,
+   "duration_ms": 0.5,
+   "depth": 7,
+   "attrs": {
+    "to": "jane@example.com"
+   }
+  }
+ ],
+ "session": {
+  "_token": "***",
+  "_previous": {
+   "url": "http://localhost:8000/admin"
+  },
+  "auth_id": 7,
+  "locale": "en",
+  "orders.last_filter": {
+   "status": "paid"
+  },
+  "_flash": {
+   "old": [],
+   "new": []
+  }
+ },
+ "user": {
+  "id": 7,
+  "name": "Jane Cooper",
+  "email": "jane@example.com",
+  "shop_id": 12,
+  "roles": [
+   "admin"
+  ],
+  "email_verified_at": "2025-03-14T10:22:00Z",
+  "created_at": "2025-03-14T10:20:11Z"
+ },
+ "inertia": {
+  "component": "Orders/Index",
+  "url": "/admin/orders?status=paid",
+  "version": "9f2c1e7a",
+  "props": {
+   "auth": {
+    "user": {
+     "id": 7,
+     "name": "Jane Cooper",
+     "email": "jane@example.com",
+     "shop_id": 12,
+     "roles": [
+      "admin"
+     ],
+     "avatar_url": null
+    }
+   },
+   "flash": {
+    "success": null,
+    "error": null
+   },
+   "errors": {},
+   "filters": {
+    "status": "paid",
+    "search": "",
+    "sort": "-placed_at"
+   },
+   "orders": {
+    "data": [
+     {
+      "id": 1042,
+      "number": "#1042",
+      "status": "paid",
+      "placed_at": "2026-12-02T19:28:00Z",
+      "total": 40.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3294,
+       "name": "Kristin Hawkins",
+       "email": "kristin.hawkins@example.com",
+       "phone": null
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "100 Main Street",
+        "city": "Boston",
+        "zip": "90000"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 79411,
+        "product_id": 519,
+        "name": "Linen apron",
+        "quantity": 1,
+        "unit_price": 34.0,
+        "total": 34.0
+       }
+      ],
+      "paid": true,
+      "notes": "Gift wrap, please."
+     },
+     {
+      "id": 1041,
+      "number": "#1041",
+      "status": "paid",
+      "placed_at": "2026-12-02T08:42:00Z",
+      "total": 78.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3079,
+       "name": "Cameron Hawkins",
+       "email": "cameron.hawkins@example.com",
+       "phone": "+1 555-0197"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "107 Main Street",
+        "city": "Boston",
+        "zip": "90037"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 72702,
+        "product_id": 521,
+        "name": "Ceramic mug, 12 oz",
+        "quantity": 4,
+        "unit_price": 18.0,
+        "total": 72.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1040,
+      "number": "#1040",
+      "status": "paid",
+      "placed_at": "2026-12-02T19:24:00Z",
+      "total": 707.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3908,
+       "name": "Wade Hawkins",
+       "email": "wade.hawkins@example.com",
+       "phone": "+1 555-0185"
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "114 Main Street",
+        "city": "Denver",
+        "zip": "90074"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 75737,
+        "product_id": 538,
+        "name": "Walnut serving board",
+        "quantity": 3,
+        "unit_price": 59.0,
+        "total": 177.0
+       },
+       {
+        "id": 71126,
+        "product_id": 505,
+        "name": "Stoneware vase",
+        "quantity": 4,
+        "unit_price": 72.0,
+        "total": 288.0
+       },
+       {
+        "id": 71064,
+        "product_id": 503,
+        "name": "Walnut serving board",
+        "quantity": 4,
+        "unit_price": 59.0,
+        "total": 236.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1039,
+      "number": "#1039",
+      "status": "paid",
+      "placed_at": "2026-12-01T11:49:00Z",
+      "total": 222.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3294,
+       "name": "Esther Hawkins",
+       "email": "esther.hawkins@example.com",
+       "phone": "+1 555-0116"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "121 Main Street",
+        "city": "Seattle",
+        "zip": "90111"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 72753,
+        "product_id": 539,
+        "name": "Stoneware vase",
+        "quantity": 3,
+        "unit_price": 72.0,
+        "total": 216.0
+       }
+      ],
+      "paid": true,
+      "notes": "Gift wrap, please."
+     },
+     {
+      "id": 1038,
+      "number": "#1038",
+      "status": "paid",
+      "placed_at": "2026-12-02T16:17:00Z",
+      "total": 294.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3904,
+       "name": "Cameron Hawkins",
+       "email": "cameron.hawkins@example.com",
+       "phone": null
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "128 Main Street",
+        "city": "Austin",
+        "zip": "90148"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 78134,
+        "product_id": 505,
+        "name": "Stoneware vase",
+        "quantity": 4,
+        "unit_price": 72.0,
+        "total": 288.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1037,
+      "number": "#1037",
+      "status": "paid",
+      "placed_at": "2026-12-01T18:14:00Z",
+      "total": 216.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3012,
+       "name": "Cameron Williamson",
+       "email": "cameron.williamson@example.com",
+       "phone": "+1 555-0162"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "135 Main Street",
+        "city": "Boston",
+        "zip": "90185"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 76804,
+        "product_id": 522,
+        "name": "Set of 4 coasters",
+        "quantity": 3,
+        "unit_price": 22.0,
+        "total": 66.0
+       },
+       {
+        "id": 72472,
+        "product_id": 505,
+        "name": "Stoneware vase",
+        "quantity": 2,
+        "unit_price": 72.0,
+        "total": 144.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1036,
+      "number": "#1036",
+      "status": "paid",
+      "placed_at": "2026-12-03T17:20:00Z",
+      "total": 183.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3975,
+       "name": "Jenny Simmons",
+       "email": "jenny.simmons@example.com",
+       "phone": "+1 555-0116"
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "142 Main Street",
+        "city": "Seattle",
+        "zip": "90222"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 70067,
+        "product_id": 509,
+        "name": "Walnut serving board",
+        "quantity": 3,
+        "unit_price": 59.0,
+        "total": 177.0
+       }
+      ],
+      "paid": true,
+      "notes": "Gift wrap, please."
+     },
+     {
+      "id": 1035,
+      "number": "#1035",
+      "status": "paid",
+      "placed_at": "2026-12-01T15:10:00Z",
+      "total": 388.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3112,
+       "name": "Leslie Howard",
+       "email": "leslie.howard@example.com",
+       "phone": "+1 555-0143"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "149 Main Street",
+        "city": "Boston",
+        "zip": "90259"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 77481,
+        "product_id": 535,
+        "name": "Set of 4 coasters",
+        "quantity": 1,
+        "unit_price": 22.0,
+        "total": 22.0
+       },
+       {
+        "id": 76536,
+        "product_id": 525,
+        "name": "Stoneware vase",
+        "quantity": 4,
+        "unit_price": 72.0,
+        "total": 288.0
+       },
+       {
+        "id": 76560,
+        "product_id": 503,
+        "name": "Ceramic mug, 12 oz",
+        "quantity": 4,
+        "unit_price": 18.0,
+        "total": 72.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1034,
+      "number": "#1034",
+      "status": "paid",
+      "placed_at": "2026-12-02T17:01:00Z",
+      "total": 24.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3072,
+       "name": "Kristin Howard",
+       "email": "kristin.howard@example.com",
+       "phone": null
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "156 Main Street",
+        "city": "Austin",
+        "zip": "90296"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 79286,
+        "product_id": 509,
+        "name": "Ceramic mug, 12 oz",
+        "quantity": 1,
+        "unit_price": 18.0,
+        "total": 18.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1033,
+      "number": "#1033",
+      "status": "paid",
+      "placed_at": "2026-12-01T10:06:00Z",
+      "total": 288.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3767,
+       "name": "Guy Warren",
+       "email": "guy.warren@example.com",
+       "phone": "+1 555-0143"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "163 Main Street",
+        "city": "Seattle",
+        "zip": "90333"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 74132,
+        "product_id": 522,
+        "name": "Stoneware vase",
+        "quantity": 2,
+        "unit_price": 72.0,
+        "total": 144.0
+       },
+       {
+        "id": 77768,
+        "product_id": 507,
+        "name": "Set of 4 coasters",
+        "quantity": 3,
+        "unit_price": 22.0,
+        "total": 66.0
+       },
+       {
+        "id": 77634,
+        "product_id": 530,
+        "name": "Ceramic mug, 12 oz",
+        "quantity": 4,
+        "unit_price": 18.0,
+        "total": 72.0
+       }
+      ],
+      "paid": true,
+      "notes": "Gift wrap, please."
+     },
+     {
+      "id": 1032,
+      "number": "#1032",
+      "status": "paid",
+      "placed_at": "2026-12-03T21:05:00Z",
+      "total": 252.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3712,
+       "name": "Robert Warren",
+       "email": "robert.warren@example.com",
+       "phone": "+1 555-0133"
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "170 Main Street",
+        "city": "Boston",
+        "zip": "90370"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 78459,
+        "product_id": 501,
+        "name": "Stoneware vase",
+        "quantity": 2,
+        "unit_price": 72.0,
+        "total": 144.0
+       },
+       {
+        "id": 72401,
+        "product_id": 534,
+        "name": "Linen apron",
+        "quantity": 3,
+        "unit_price": 34.0,
+        "total": 102.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1031,
+      "number": "#1031",
+      "status": "paid",
+      "placed_at": "2026-12-02T19:51:00Z",
+      "total": 174.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3232,
+       "name": "Leslie Alexander",
+       "email": "leslie.alexander@example.com",
+       "phone": "+1 555-0125"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "177 Main Street",
+        "city": "Boston",
+        "zip": "90407"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 73650,
+        "product_id": 534,
+        "name": "Linen apron",
+        "quantity": 3,
+        "unit_price": 34.0,
+        "total": 102.0
+       },
+       {
+        "id": 73654,
+        "product_id": 539,
+        "name": "Set of 4 coasters",
+        "quantity": 3,
+        "unit_price": 22.0,
+        "total": 66.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1030,
+      "number": "#1030",
+      "status": "paid",
+      "placed_at": "2026-12-03T13:23:00Z",
+      "total": 281.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3082,
+       "name": "Brooklyn Hawkins",
+       "email": "brooklyn.hawkins@example.com",
+       "phone": null
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "184 Main Street",
+        "city": "Austin",
+        "zip": "90444"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 70457,
+        "product_id": 517,
+        "name": "Walnut serving board",
+        "quantity": 1,
+        "unit_price": 59.0,
+        "total": 59.0
+       },
+       {
+        "id": 73172,
+        "product_id": 538,
+        "name": "Stoneware vase",
+        "quantity": 3,
+        "unit_price": 72.0,
+        "total": 216.0
+       }
+      ],
+      "paid": true,
+      "notes": "Gift wrap, please."
+     },
+     {
+      "id": 1029,
+      "number": "#1029",
+      "status": "paid",
+      "placed_at": "2026-12-03T17:53:00Z",
+      "total": 142.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3001,
+       "name": "Leslie Hawkins",
+       "email": "leslie.hawkins@example.com",
+       "phone": "+1 555-0161"
+      },
+      "shipping": {
+       "method": "UPS Ground",
+       "service_point": null,
+       "address": {
+        "street": "191 Main Street",
+        "city": "Seattle",
+        "zip": "90481"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 73222,
+        "product_id": 521,
+        "name": "Linen apron",
+        "quantity": 4,
+        "unit_price": 34.0,
+        "total": 136.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     },
+     {
+      "id": 1028,
+      "number": "#1028",
+      "status": "paid",
+      "placed_at": "2026-12-03T14:29:00Z",
+      "total": 168.99,
+      "currency": "USD",
+      "customer": {
+       "id": 3411,
+       "name": "Brooklyn Howard",
+       "email": "brooklyn.howard@example.com",
+       "phone": "+1 555-0195"
+      },
+      "shipping": {
+       "method": "FedEx 2Day",
+       "service_point": null,
+       "address": {
+        "street": "198 Main Street",
+        "city": "Portland",
+        "zip": "90518"
+       },
+       "tracking": null
+      },
+      "items": [
+       {
+        "id": 76365,
+        "product_id": 512,
+        "name": "Ceramic mug, 12 oz",
+        "quantity": 1,
+        "unit_price": 18.0,
+        "total": 18.0
+       },
+       {
+        "id": 77109,
+        "product_id": 540,
+        "name": "Stoneware vase",
+        "quantity": 2,
+        "unit_price": 72.0,
+        "total": 144.0
+       }
+      ],
+      "paid": true,
+      "notes": ""
+     }
+    ],
+    "meta": {
+     "current_page": 1,
+     "per_page": 15,
+     "total": 87,
+     "last_page": 6
+    },
+    "links": {
+     "next": "/admin/orders?status=paid&page=2",
+     "prev": null
+    }
+   },
+   "shop": {
+    "id": 12,
+    "name": "Acme Shop",
+    "slug": "acme-shop",
+    "currency": "USD",
+    "features": {
+     "returns": true,
+     "invoices": true,
+     "bulk_labels": false
+    }
+   },
+   "can": {
+    "refund": true,
+    "export": true,
+    "print_labels": false
+   }
+  },
+  "deferred": {
+   "default": [
+    "stats"
+   ],
+   "charts": [
+    "revenue",
+    "top_products"
+   ]
+  },
+  "partial": ""
+ },
+ "runtime": {
+  "go_version": "go1.27.1",
+  "goroutines": 18,
+  "memory_bytes": 3481240,
+  "gc_runs": 1,
+  "app_env": "local",
+  "laravel_version": "0.1.1"
+ },
+ "boot": {
+  "started_at": "2026-12-03T15:04:04.652Z",
+  "ready_ms": 412.6,
+  "uptime_s": 0.44,
+  "first_request": true
+ }
+}
