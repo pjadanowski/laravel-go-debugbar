@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org); until 1.0 a minor version may change the API.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-30
 
 ### Changed
 
@@ -34,4 +34,5 @@ First public release.
 - Off unless `APP_ENV=local` and `APP_DEBUG=true` (or `DEBUGBAR_ENABLED=true`); registers nothing
   when off.
 
+[0.2.0]: https://github.com/pjadanowski/laravel-go-debugbar/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/pjadanowski/laravel-go-debugbar/releases/tag/v0.1.0

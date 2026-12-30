@@ -10,7 +10,7 @@
 
   var ROOT_ID = 'lgdb-root';
   var LS_KEY = 'laravel-go-debugbar:v1';
-  var VERSION = '0.1.0';
+  var VERSION = '0.2.0';
   var MAX_ENTRIES = 60;
   var MAX_CACHED = 40;
   var SLOW_QUERY_MS = 50;
