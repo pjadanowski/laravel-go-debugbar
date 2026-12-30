@@ -3,6 +3,7 @@ package debugbar
 import (
 	"context"
 	"log/slog"
+	"math"
 	"runtime"
 	"slices"
 	"strings"
@@ -54,14 +55,13 @@ func (h *logHandler) WithGroup(name string) slog.Handler {
 	return &logHandler{next: h.next.WithGroup(name), attrs: h.attrs, groups: append(slices.Clip(h.groups), name)}
 }
 
-// grouped returns attr with its key prefixed by the handler's groups.
+// grouped returns attr inside the handler's groups.
 func (h *logHandler) grouped(attr slog.Attr) slog.Attr {
 	if len(h.groups) == 0 {
 		return attr
 	}
-	attr.Key = strings.Join(h.groups, ".") + "." + attr.Key
 
-	return attr
+	return slog.Attr{Key: strings.Join(h.groups, "."), Value: slog.GroupValue(attr)}
 }
 
 func (h *logHandler) entry(c *collector, record slog.Record) Log {
@@ -104,7 +104,7 @@ func addAttr(attrs map[string]any, prefix string, attr slog.Attr) {
 	if attr.Key == "" {
 		return
 	}
-	if isSecret(attr.Key) {
+	if isSecret(key) {
 		attrs[key] = masked
 		return
 	}
@@ -116,7 +116,12 @@ func addAttr(attrs map[string]any, prefix string, attr slog.Attr) {
 	case slog.KindUint64:
 		attrs[key] = value.Uint64()
 	case slog.KindFloat64:
-		attrs[key] = value.Float64()
+		// JSON has no NaN or infinity: one would make the record unreadable.
+		if f := value.Float64(); math.IsNaN(f) || math.IsInf(f, 0) {
+			attrs[key] = value.String()
+		} else {
+			attrs[key] = f
+		}
 	case slog.KindBool:
 		attrs[key] = value.Bool()
 	case slog.KindTime:

@@ -103,9 +103,11 @@ func relative(file, basePath string) string {
 }
 
 var (
-	sqlStrings      = regexp.MustCompile(`'(?:[^']|'')*'`)
-	sqlNumbers      = regexp.MustCompile(`\b\d+(?:\.\d+)?\b`)
-	sqlPlaceholders = regexp.MustCompile(`\$\d+|\?|:[A-Za-z_][A-Za-z0-9_]*|@p\d+`)
+	sqlStrings = regexp.MustCompile(`'(?:[^']|'')*'`)
+	sqlNumbers = regexp.MustCompile(`\b\d+(?:\.\d+)?\b`)
+	// A named placeholder is not preceded by a colon: ::text is a Postgres
+	// cast. The character before it is captured, to be kept.
+	sqlPlaceholders = regexp.MustCompile(`\$\d+|\?|@p\d+|(^|[^:]):[A-Za-z_][A-Za-z0-9_]*`)
 	sqlLists        = regexp.MustCompile(`\(\s*\?(?:\s*,\s*\?)*\s*\)`)
 	sqlSpaces       = regexp.MustCompile(`\s+`)
 )
@@ -114,7 +116,7 @@ var (
 // ?, lists of them one (?), and whitespace one space, lowercased.
 func normalizeSQL(sql string) string {
 	s := sqlStrings.ReplaceAllString(sql, "?")
-	s = sqlPlaceholders.ReplaceAllString(s, "?")
+	s = sqlPlaceholders.ReplaceAllString(s, "${1}?")
 	s = sqlNumbers.ReplaceAllString(s, "?")
 	s = sqlLists.ReplaceAllString(s, "(?)")
 	s = sqlSpaces.ReplaceAllString(s, " ")

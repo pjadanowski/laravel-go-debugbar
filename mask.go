@@ -2,6 +2,7 @@ package debugbar
 
 import (
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -37,6 +38,42 @@ func isSecret(name string) bool {
 	return false
 }
 
+// urlHeaders are headers whose values are URLs, which may carry secrets in
+// their query.
+var urlHeaders = map[string]bool{
+	"Content-Location":   true,
+	"Location":           true,
+	"Referer":            true,
+	"X-Inertia-Location": true,
+}
+
+// maskURL masks the secret parameters in the query of raw, such as the token
+// of a password reset link, and leaves the rest of it as it is.
+func maskURL(raw string) string {
+	base, query, ok := strings.Cut(raw, "?")
+	if !ok {
+		return raw
+	}
+	query, fragment, hasFragment := strings.Cut(query, "#")
+	pairs := strings.Split(query, "&")
+	for i, pair := range pairs {
+		key, _, hasValue := strings.Cut(pair, "=")
+		name, err := url.QueryUnescape(key)
+		if err != nil {
+			name = key
+		}
+		if hasValue && isSecret(name) {
+			pairs[i] = key + "=" + masked
+		}
+	}
+	out := base + "?" + strings.Join(pairs, "&")
+	if hasFragment {
+		out += "#" + fragment
+	}
+
+	return out
+}
+
 // maskHeaders returns a copy of h with secret values masked.
 func maskHeaders(h http.Header) map[string][]string {
 	out := make(map[string][]string, len(h))
@@ -50,7 +87,13 @@ func maskHeaders(h http.Header) map[string][]string {
 			out[canonical] = hidden
 			continue
 		}
-		out[canonical] = append([]string(nil), values...)
+		copied := append([]string(nil), values...)
+		if urlHeaders[canonical] {
+			for i := range copied {
+				copied[i] = maskURL(copied[i])
+			}
+		}
+		out[canonical] = copied
 	}
 
 	return out

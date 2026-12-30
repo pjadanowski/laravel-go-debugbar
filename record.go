@@ -99,12 +99,14 @@ type Query struct {
 	DuplicateOf *int    `json:"duplicate_of"`
 }
 
-// NPlusOne is a query shape that ran many times in one request.
+// NPlusOne is a query shape that ran many times on one connection in one
+// request.
 type NPlusOne struct {
-	SQL     string  `json:"sql"`
-	Count   int     `json:"count"`
-	TotalMS float64 `json:"total_ms"`
-	Source  string  `json:"source"`
+	SQL        string  `json:"sql"`
+	Connection string  `json:"connection"`
+	Count      int     `json:"count"`
+	TotalMS    float64 `json:"total_ms"`
+	Source     string  `json:"source"`
 }
 
 // Span is one entry of the timeline.

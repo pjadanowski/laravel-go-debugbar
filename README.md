@@ -15,7 +15,7 @@
   <a href="https://goreportcard.com/report/github.com/pjadanowski/laravel-go-debugbar"><img src="https://goreportcard.com/badge/github.com/pjadanowski/laravel-go-debugbar" alt="Go Report Card"></a>
   <a href="https://github.com/pjadanowski/laravel-go-debugbar/releases"><img src="https://img.shields.io/github/v/release/pjadanowski/laravel-go-debugbar?sort=semver" alt="Latest release"></a>
   <img src="https://img.shields.io/github/go-mod/go-version/pjadanowski/laravel-go-debugbar" alt="Go version">
-  <img src="https://img.shields.io/badge/Laravel%20for%20Go-0.1.x-ff2d20" alt="Laravel for Go 0.1.x">
+  <img src="https://img.shields.io/badge/Laravel%20for%20Go-0.7.x-ff2d20" alt="Laravel for Go 0.7.x">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/pjadanowski/laravel-go-debugbar" alt="License: MIT"></a>
 </p>
 

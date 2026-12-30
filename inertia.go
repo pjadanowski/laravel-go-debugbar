@@ -64,7 +64,7 @@ func parsePage(raw []byte) *InertiaInfo {
 	}
 	info := &InertiaInfo{
 		Component: page.Component,
-		URL:       page.URL,
+		URL:       maskURL(page.URL),
 		Version:   page.Version,
 		Props:     append(json.RawMessage(nil), page.Props...),
 		Deferred:  page.DeferredProps,

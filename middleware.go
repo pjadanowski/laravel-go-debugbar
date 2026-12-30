@@ -116,7 +116,7 @@ func skipped(path string, except []string) bool {
 // it.
 func captureRequest(r *web.Request) RequestInfo {
 	info := RequestInfo{
-		URL:     r.Root() + r.URL.RequestURI(),
+		URL:     maskURL(r.Root() + r.URL.RequestURI()),
 		Headers: maskHeaders(r.Header),
 		Query:   maskValues(r.URL.Query()),
 		Form:    map[string][]string{},
@@ -213,7 +213,7 @@ func (c *collector) record(r *web.Request, res *web.Response, request RequestInf
 		Response: ResponseInfo{
 			Headers:   maskHeaders(res.Header),
 			SizeBytes: len(res.Body),
-			Redirect:  res.Header.Get("Location"),
+			Redirect:  maskURL(res.Header.Get("Location")),
 		},
 		Route:   routeInfo,
 		Session: sessionData(r),
@@ -254,7 +254,7 @@ func (c *collector) record(r *web.Request, res *web.Response, request RequestInf
 	rec.Summary = Summary{
 		Time:        formatTime(c.start),
 		Method:      r.Method,
-		Path:        r.URL.RequestURI(),
+		Path:        maskURL(r.URL.RequestURI()),
 		Status:      status,
 		DurationMS:  ms(duration),
 		Route:       cmpOr(routeInfo.Name, routeInfo.Pattern),
@@ -306,7 +306,7 @@ func sessionData(r *web.Request) map[string]any {
 		data["_token"] = masked
 	}
 	if previous := s.PreviousURL(); previous != "" {
-		data["_previous.url"] = previous
+		data["_previous.url"] = maskURL(previous)
 	}
 
 	return data
