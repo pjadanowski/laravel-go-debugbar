@@ -227,10 +227,10 @@ func (c *collector) buildQueries(entries []queryEntry) ([]Query, []NPlusOne, flo
 	queries := make([]Query, 0, len(entries))
 	first := map[string]int{}
 	type group struct {
-		sql, source string
-		count       int
-		total       time.Duration
-		order       int
+		sql, connection, source string
+		count                   int
+		total                   time.Duration
+		order                   int
 	}
 	groups := map[string]*group{}
 	var total time.Duration
@@ -259,10 +259,10 @@ func (c *collector) buildQueries(entries []queryEntry) ([]Query, []NPlusOne, flo
 		queries = append(queries, q)
 		total += e.duration
 
-		shape := normalizeSQL(e.sql)
+		shape := e.connection + "\x00" + normalizeSQL(e.sql)
 		g := groups[shape]
 		if g == nil {
-			g = &group{sql: e.sql, source: e.source, order: i}
+			g = &group{sql: e.sql, connection: e.connection, source: e.source, order: i}
 			groups[shape] = g
 		}
 		g.count++
@@ -283,7 +283,7 @@ func (c *collector) buildQueries(entries []queryEntry) ([]Query, []NPlusOne, flo
 		return found[i].order < found[j].order
 	})
 	for _, g := range found {
-		nPlusOne = append(nPlusOne, NPlusOne{SQL: g.sql, Count: g.count, TotalMS: ms(g.total), Source: g.source})
+		nPlusOne = append(nPlusOne, NPlusOne{SQL: g.sql, Connection: g.connection, Count: g.count, TotalMS: ms(g.total), Source: g.source})
 	}
 
 	return queries, nPlusOne, ms(total)
@@ -421,9 +421,11 @@ func parseStack(stack []byte, basePath string) []string {
 	out := []string{}
 	for i := 1; i+1 < len(lines); i += 2 {
 		function := strings.TrimSpace(lines[i])
-		if open := strings.LastIndex(function, "("); open > 0 {
+		// A frame ends with its arguments, "created by" with a goroutine.
+		if open := strings.LastIndex(function, "("); open > 0 && strings.HasSuffix(function, ")") {
 			function = function[:open]
 		}
+		function, _, _ = strings.Cut(function, " in goroutine ")
 		file := strings.TrimSpace(lines[i+1])
 		if plus := strings.Index(file, " +0x"); plus >= 0 {
 			file = file[:plus]

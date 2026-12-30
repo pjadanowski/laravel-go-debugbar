@@ -1683,7 +1683,7 @@
       return emptyState(r.queryCount ? r.queryCount + ' queries were counted but no details were recorded.' : 'No queries were run for this request.');
     }
     var shapes = new Map();
-    r.n_plus_one.forEach(function (g, i) { shapes.set(sqlShape(g.sql), i); });
+    r.n_plus_one.forEach(function (g, i) { shapes.set((g.connection == null ? '' : str(g.connection) + '\u0000') + sqlShape(g.sql), i); });
     var dupTargets = new Map(); // first index -> number of duplicates
     qs.forEach(function (q) {
       var d = num(q.duplicate_of);
@@ -1691,7 +1691,9 @@
     });
     var maxMs = qs.reduce(function (m, q) { return Math.max(m, num(q.duration_ms) || 0); }, 0) || 1;
     var items = qs.map(function (q, i) {
-      var nplus = shapes.has(sqlShape(q.sql)) ? shapes.get(sqlShape(q.sql)) : -1;
+      var shape = sqlShape(q.sql);
+      var nplus = shapes.get(str(q.connection) + '\u0000' + shape);
+      if (nplus == null) nplus = shapes.has(shape) ? shapes.get(shape) : -1;
       var hasBindings = Array.isArray(q.bindings);
       return { q: q, i: i, nplus: nplus, full: hasBindings ? interpolate(q.sql, q.bindings) : str(q.sql), hasBindings: hasBindings };
     });

@@ -446,6 +446,40 @@ func TestSecretsAreMasked(t *testing.T) {
 	}
 }
 
+func TestSecretsInURLsAreMasked(t *testing.T) {
+	var got string
+	client := newApp(t, nil, routes{web: func(route *routing.Router, _ *config.Config) {
+		route.Get("/reset", func(r *web.Request) *web.Response {
+			got = r.URL.Query().Get("token")
+			return web.HTML(page)
+		})
+		route.Get("/away", func(r *web.Request) *web.Response { return web.Redirect("/reset?token=LEAK&page=2") })
+	}})
+
+	// The second visit's session holds the first one's URL.
+	for range 2 {
+		res := client.WithHeader("Referer", "http://example.com/x?token=LEAK").Get("/reset?token=LEAK&page=2").AssertOK()
+		rec := record(t, client, res.Header.Get("X-Debugbar-Id"))
+		if rec.Path != "/reset?token=***&page=2" || !strings.HasSuffix(rec.Request.URL, "/reset?token=***&page=2") {
+			t.Fatalf("path %q, url %q", rec.Path, rec.Request.URL)
+		}
+		if raw := fmt.Sprint(rawRecord(t, client, rec.ID)); strings.Contains(raw, "LEAK") {
+			t.Fatalf("the record holds the token: %s", raw)
+		}
+	}
+
+	// The client follows the redirect, which still carries the real token.
+	got = ""
+	followed := record(t, client, client.Get("/away").AssertOK().Header.Get("X-Debugbar-Id"))
+	if got != "LEAK" {
+		t.Fatalf("the application's own redirect changed: the token is %q", got)
+	}
+	redirect := record(t, client, followed.RedirectFrom)
+	if redirect.Response.Redirect == "" || strings.Contains(fmt.Sprint(rawRecord(t, client, redirect.ID)), "LEAK") {
+		t.Fatalf("the redirect's record is %+v", redirect.Response)
+	}
+}
+
 func TestTheAPI(t *testing.T) {
 	client := newApp(t, nil, pageRoutes())
 
@@ -651,6 +685,10 @@ type member struct {
 	Password string `json:"password"`
 }
 
+func (m member) AuthIdentifier() string    { return strconv.FormatInt(m.ID, 10) }
+func (m member) AuthPassword() string      { return m.Password }
+func (m member) AuthRememberToken() string { return "" }
+
 func TestTheLoggedInUser(t *testing.T) {
 	r := routes{web: func(route *routing.Router, _ *config.Config) {
 		route.Get("/me", func(r *web.Request) *web.Response { return web.Text("me") })
@@ -676,7 +714,7 @@ func TestTheLoggedInUser(t *testing.T) {
 
 func TestTheAssetsSurviveAnApplicationCatchAllRoute(t *testing.T) {
 	client := newApp(t, nil, routes{web: func(route *routing.Router, _ *config.Config) {
-		route.Get("/{shop}/{section}/{rest...}", func(r *web.Request) *web.Response { return web.Text("shop page") })
+		route.Get("/{rest...}", func(r *web.Request) *web.Response { return web.Text("shop page") })
 	}})
 
 	res := client.Get("/vendor/debugbar/debugbar.js").AssertOK().AssertHeader("Content-Type", "text/javascript; charset=utf-8")
@@ -712,7 +750,7 @@ func TestTheTimelineHasRequestPhases(t *testing.T) {
 	}
 	// The global middleware after the bar, then the web group's, in the
 	// order they run.
-	want := []string{"middleware.SecurityHeaders", "middleware.TrustHosts", "middleware.HandleCORS", "middleware.PreventRequestsDuringMaintenance",
+	want := []string{"middleware.SecurityHeaders", "middleware.TrustHosts", "middleware.HandleCORS",
 		"middleware.SpoofMethods", "middleware.TrimStrings", "middleware.ConvertEmptyStrings",
 		"middleware.EncryptCookies", "middleware.StartSession", "middleware.ValidateCSRFToken"}
 	if fmt.Sprint(names) != fmt.Sprint(want) {

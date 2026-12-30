@@ -119,8 +119,8 @@ Times are RFC 3339 with milliseconds; durations are float milliseconds
      "duplicate_of": null | 3                  // index of the first identical sql+bindings
     }
   ],
-  "n_plus_one": [                              // same SQL shape (literals/placeholders normalized) ≥ 5 times
-    {"sql": "select * from `products` where `id` = ?", "count": 24, "total_ms": 9.8, "source": "..."}
+  "n_plus_one": [                              // same SQL shape (literals/placeholders normalized) ≥ 5 times on one connection
+    {"sql": "select * from `products` where `id` = ?", "connection": "default", "count": 24, "total_ms": 9.8, "source": "..."}
   ],
   "timeline": [                                // the request, its phases, and spans from the tracer
     {"name": "GET /dashboard/orders", "kind": "request" | "boot" | "middleware" | "routing" | "handler" | "render" | "response"

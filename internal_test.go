@@ -2,8 +2,10 @@ package debugbar
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
+	"math"
 	"strings"
 	"testing"
 	"time"
@@ -164,6 +166,76 @@ func TestParseStack(t *testing.T) {
 	got := parseStack([]byte(stack), "/src/app")
 	if len(got) != 2 || got[0] != "handlers/orders/index.go:57 app/handlers/orders.Index" {
 		t.Fatalf("parsed %q", got)
+	}
+}
+
+func TestParseStackKeepsWhoCreatedTheGoroutine(t *testing.T) {
+	stack := "goroutine 7 [running]:\nnet/http.(*conn).serve(0x1)\n\t/go/server.go:10 +0x1\ncreated by net/http.(*Server).Serve in goroutine 5\n\t/go/server.go:20 +0x2\n"
+	got := parseStack([]byte(stack), "")
+	if len(got) != 2 || got[0] != "/go/server.go:10 net/http.(*conn).serve" || got[1] != "/go/server.go:20 created by net/http.(*Server).Serve" {
+		t.Fatalf("parsed %q", got)
+	}
+}
+
+func TestMaskURL(t *testing.T) {
+	for raw, want := range map[string]string{
+		"/a":                        "/a",
+		"/a?b=1&token=x&c=%20#frag": "/a?b=1&token=***&c=%20#frag",
+		"/a?api%5Fkey=x":            "/a?api%5Fkey=***",
+		"/a?token":                  "/a?token",
+		"/a?":                       "/a?",
+	} {
+		if got := maskURL(raw); got != want {
+			t.Errorf("maskURL(%q) is %q, want %q", raw, got, want)
+		}
+	}
+}
+
+func TestCastsAreNotPlaceholders(t *testing.T) {
+	cast := "select id::text from users where id = 1"
+	if hasPlaceholders(cast) || !hasPlaceholders("select * from t where id = :id") || !hasPlaceholders("select $1::text") {
+		t.Fatal("placeholders are misread")
+	}
+	if got := normalizeSQL("select * from t where (a,b) = (:a,:b)"); got != "select * from t where (a,b) = (?)" {
+		t.Fatalf("named placeholders normalize to %q", got)
+	}
+	queries, _, _ := (&collector{}).buildQueries([]queryEntry{{sql: cast}, {sql: cast}})
+	if queries[1].DuplicateOf == nil {
+		t.Fatal("the duplicate isn't found")
+	}
+}
+
+func TestNPlusOneIsPerConnection(t *testing.T) {
+	var entries []queryEntry
+	for range 3 {
+		entries = append(entries, queryEntry{sql: "select ?", connection: "a"}, queryEntry{sql: "select ?", connection: "b"})
+	}
+	if _, groups, _ := (&collector{}).buildQueries(entries); len(groups) != 0 {
+		t.Fatalf("3 queries on each of 2 connections are %+v", groups)
+	}
+	entries = append(entries, entries[0], entries[0])
+	_, groups, _ := (&collector{}).buildQueries(entries)
+	if len(groups) != 1 || groups[0].Connection != "a" || groups[0].Count != 5 {
+		t.Fatalf("groups are %+v", groups)
+	}
+}
+
+func TestLogAttrsAreAlwaysJSON(t *testing.T) {
+	c := newCollector(nil, settings{})
+	ctx := context.WithValue(context.Background(), collectorKey{}, c)
+	logger := slog.New(&logHandler{next: slog.DiscardHandler})
+	logger.InfoContext(ctx, "ratio", "nan", math.NaN(), "inf", math.Inf(1), "ok", 1.5)
+	logger.WithGroup("g").With(slog.Group("", slog.Int("a", 1)), slog.Int("b", 2)).InfoContext(ctx, "grouped")
+
+	_, _, logs, _ := c.finish()
+	if _, err := json.Marshal(logs); err != nil {
+		t.Fatal(err)
+	}
+	if logs[0].Attrs["nan"] != "NaN" || logs[0].Attrs["inf"] != "+Inf" || logs[0].Attrs["ok"] != 1.5 {
+		t.Fatalf("attrs are %v", logs[0].Attrs)
+	}
+	if logs[1].Attrs["g.a"] != int64(1) || logs[1].Attrs["g.b"] != int64(2) {
+		t.Fatalf("grouped attrs are %v", logs[1].Attrs)
 	}
 }
 
